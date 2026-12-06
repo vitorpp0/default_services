@@ -1,6 +1,6 @@
 services:
 
-  db:
+  db_local_postgres:
     container_name: db_postgres
     image: postgres:18-bookworm
     restart: always
