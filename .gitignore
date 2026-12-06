@@ -2,3 +2,5 @@
 .env
 *data*
 *storage*
+nginx/conf.d
+nginx/logs

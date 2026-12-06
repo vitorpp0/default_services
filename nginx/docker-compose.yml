@@ -1,0 +1,21 @@
+services:
+
+  nginx:
+    container_name: nginx
+    image: nginx:latest
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ${NGINX_CONFIG_FILE}:/etc/nginx/nginx.conf:ro
+      - ${NGINX_CONFD}:/etc/nginx/conf.d:ro
+      - ${NGINX_ERROR_FILES}:/usr/share/nginx/html/errors:ro
+      - ${NGINX_LOGS}:/var/log/nginx
+    networks:
+      - shared_net
+
+networks:
+  shared_net:
+    external: true
+    name: shared_internal_net
